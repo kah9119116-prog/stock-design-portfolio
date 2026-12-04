@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dongdong Studio — Studio Backdrops, Biophilic Textures &amp; 3D Clay Icons</title>
+<meta name="description" content="Dongdong Studio creates high-resolution minimalist studio podium backdrops, biophilic textures and 3D clay icons for commercial web, packaging and marketing design.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f1a16'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23e8d9bf'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#1c1917;
+    --ink-soft:#57534e;
+    --line:#e3ddd3;
+    --paper:#faf7f2;
+    --paper-2:#f2ece2;
+    --card:#ffffff;
+    --accent:#8a6a3f;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(28,25,23,.05), 0 12px 34px rgba(28,25,23,.07);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Helvetica Neue", Helvetica, Arial, "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.6;
+  }
+  a{color:inherit}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 28px}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:40;
+    backdrop-filter:blur(14px); background:rgba(250,247,242,.86);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex; align-items:center; justify-content:space-between; height:64px}
+  .brand{display:flex; align-items:center; gap:11px; font-weight:600; letter-spacing:.14em; font-size:12.5px; text-transform:uppercase; text-decoration:none}
+  .mark{width:26px; height:26px; border-radius:8px; background:var(--ink); position:relative; flex:0 0 auto}
+  .mark::after{content:""; position:absolute; inset:7px; border-radius:50%; background:#e8d9bf}
+  nav{display:flex; gap:26px; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft)}
+  nav a{text-decoration:none}
+  nav a:hover{color:var(--ink)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:92px 0 64px; border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:11.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--accent); margin:0 0 22px}
+  h1{
+    margin:0; font-size:clamp(38px,6.4vw,76px); line-height:1.02; letter-spacing:-.03em;
+    font-weight:600; max-width:15ch;
+  }
+  h1 em{font-style:normal; color:var(--accent)}
+  .lede{margin:26px 0 0; max-width:62ch; font-size:17px; color:var(--ink-soft)}
+  .meta-row{display:flex; flex-wrap:wrap; gap:34px; margin-top:44px; padding-top:26px; border-top:1px solid var(--line)}
+  .meta-row div{min-width:120px}
+  .meta-row b{display:block; font-size:22px; letter-spacing:-.01em; font-weight:600}
+  .meta-row span{font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft)}
+
+  /* ---------- collection heading ---------- */
+  .section{padding:56px 0 0}
+  .section-head{display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:26px}
+  h2{margin:0; font-size:12px; letter-spacing:.22em; text-transform:uppercase; font-weight:600; color:var(--ink-soft)}
+
+  /* ---------- filters ---------- */
+  .filters{display:flex; flex-wrap:wrap; gap:8px}
+  .chip{
+    appearance:none; cursor:pointer; border:1px solid var(--line); background:transparent; color:var(--ink-soft);
+    padding:9px 16px; border-radius:999px; font-size:12.5px; letter-spacing:.04em; font-family:inherit;
+    transition:all .18s ease;
+  }
+  .chip:hover{border-color:#c9c1b3; color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:#faf7f2}
+  .chip .n{opacity:.55; margin-left:7px; font-size:11px}
+
+  /* ---------- grid ---------- */
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:30px}
+  figure{margin:0}
+  .thumb{
+    position:relative; display:block; width:100%; padding:0; border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; background:var(--card); cursor:zoom-in; box-shadow:var(--shadow);
+    transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease;
+  }
+  .thumb:hover{transform:translateY(-3px); box-shadow:0 2px 4px rgba(28,25,23,.06), 0 22px 48px rgba(28,25,23,.12)}
+  .thumb img{display:block; width:100%; aspect-ratio:16/10; object-fit:cover}
+  .thumb.is-icon{background:
+      linear-gradient(var(--paper-2), var(--paper-2)) padding-box,
+      repeating-conic-gradient(#efe9df 0% 25%, #f7f3ec 0% 50%) border-box;}
+  .thumb.is-icon img{aspect-ratio:1/1; object-fit:contain; padding:26px}
+  .tag{
+    position:absolute; left:12px; bottom:12px; background:rgba(255,255,255,.92); color:var(--ink);
+    font-size:10.5px; letter-spacing:.13em; text-transform:uppercase; padding:5px 9px; border-radius:6px;
+    opacity:0; transform:translateY(4px); transition:all .25s ease;
+  }
+  .thumb:hover .tag{opacity:1; transform:none}
+  figcaption{display:flex; justify-content:space-between; gap:12px; margin-top:10px; font-size:12.5px; color:var(--ink-soft)}
+  figcaption b{font-weight:600; color:var(--ink)}
+  figcaption .px{font-variant-numeric:tabular-nums; white-space:nowrap; opacity:.8}
+
+  /* ---------- specs ---------- */
+  .specs{margin-top:64px; border-top:1px solid var(--line); padding-top:44px}
+  table{width:100%; border-collapse:collapse; font-size:14px}
+  th,td{text-align:left; padding:16px 14px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); font-weight:600}
+  td:first-child,th:first-child{padding-left:0}
+  td b{font-weight:600}
+  .muted{color:var(--ink-soft)}
+  .license{margin-top:44px; display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .license article{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px 22px 24px}
+  .license h3{margin:0 0 8px; font-size:14px; letter-spacing:.02em}
+  .license p{margin:0; font-size:13.5px; color:var(--ink-soft)}
+  .license .k{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); display:block; margin-bottom:10px}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:76px; border-top:1px solid var(--line); padding:34px 0 54px}
+  .foot{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; font-size:12px; color:var(--ink-soft); letter-spacing:.03em}
+  .foot a{text-decoration:none; border-bottom:1px solid var(--line)}
+
+  /* ---------- lightbox ---------- */
+  .lb{position:fixed; inset:0; z-index:100; display:none; background:rgba(20,18,16,.94); padding:32px 24px}
+  .lb.open{display:flex; flex-direction:column}
+  .lb-stage{flex:1; display:flex; align-items:center; justify-content:center; min-height:0}
+  .lb img{max-width:100%; max-height:100%; object-fit:contain; border-radius:8px; box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .lb.is-icon .lb-stage img{background:repeating-conic-gradient(#2c2823 0% 25%, #35302a 0% 50%); padding:26px; border-radius:8px}
+  .lb-bar{display:flex; align-items:center; justify-content:space-between; gap:20px; color:#f5f1ea; margin-top:18px; font-size:13px}
+  .lb-bar .info b{display:block; font-size:15px; font-weight:600; margin-bottom:3px}
+  .lb-bar .info span{color:#c7bfb3; font-size:12px}
+  .lb-close{appearance:none; background:transparent; color:#f5f1ea; border:1px solid rgba(245,241,234,.28); border-radius:999px;
+    width:42px; height:42px; font-size:20px; line-height:1; cursor:pointer; flex:0 0 auto}
+  .lb-close:hover{background:rgba(245,241,234,.1)}
+  .lb-prev,.lb-next{appearance:none; background:transparent; color:#f5f1ea; border:1px solid rgba(245,241,234,.22);
+    border-radius:999px; padding:9px 16px; font-size:12px; letter-spacing:.1em; cursor:pointer; font-family:inherit}
+  .lb-prev:hover,.lb-next:hover{background:rgba(245,241,234,.1)}
+  .lb-nav{display:flex; gap:10px}
+
+  @media (max-width:980px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .license{grid-template-columns:1fr}
+    .hero{padding:64px 0 44px}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 18px}
+    .grid{grid-template-columns:1fr; gap:14px}
+    .meta-row{gap:22px}
+    nav{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span class="mark"></span>Dongdong Studio</a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#specs">Specifications</a>
+      <a href="#license">License</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Digital Assets · AI-Generated Originals</p>
+      <h1>Backdrops, light &amp; <em>clay.</em></h1>
+      <p class="lede">
+        Dongdong Studio creates high-resolution minimalist studio podium backdrops, biophilic textures,
+        and 3D clay icons for commercial web, packaging, and marketing design. Every asset is an original,
+        fully produced digital image — built to hold text and product placement cleanly.
+      </p>
+      <div class="meta-row">
+        <div><b>34</b><span>Preview assets</span></div>
+        <div><b>4.2 MP</b><span>Minimum resolution</span></div>
+        <div><b>3</b><span>Collections</span></div>
+        <div><b>100%</b><span>Original, AI-generated</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="work">
+    <div class="section-head">
+      <h2>Collections</h2>
+      <div class="filters" role="group" aria-label="Filter by collection">
+        <button class="chip" data-filter="all" aria-pressed="true">All<span class="n">34</span></button>
+        <button class="chip" data-filter="studio" aria-pressed="false">Studio Backdrops<span class="n">12</span></button>
+        <button class="chip" data-filter="biophilic" aria-pressed="false">Biophilic Textures<span class="n">12</span></button>
+        <button class="chip" data-filter="clay" aria-pressed="false">3D Clay Icons<span class="n">10</span></button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="wrap specs" id="specs">
+    <div class="section-head">
+      <h2>Specifications</h2>
+      <span class="muted" style="font-size:12.5px">Delivery formats for licensed use</span>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Collection</th><th>Native resolution</th><th>Aspect</th><th>Format</th><th>Colour</th><th>Commercial license</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Studio Backdrops</b><div class="muted" style="font-size:12.5px">Minimalist podium scenes, 12 of 20</div></td>
+          <td>2752 × 1536 px<br><span class="muted">4.23 MP</span></td>
+          <td>16:9</td><td>JPEG<br><span class="muted">high quality, sRGB</span></td>
+          <td>sRGB</td><td>Royalty-free, commercial</td>
+        </tr>
+        <tr>
+          <td><b>Biophilic Textures</b><div class="muted" style="font-size:12.5px">Leaf-shadow walls, linen, seasonal light, 12 of 20</div></td>
+          <td>2752 × 1536 px<br><span class="muted">4.23 MP</span></td>
+          <td>16:9</td><td>JPEG<br><span class="muted">high quality, sRGB</span></td>
+          <td>sRGB</td><td>Royalty-free, commercial</td>
+        </tr>
+        <tr>
+          <td><b>3D Clay Icons</b><div class="muted" style="font-size:12.5px">Fintech &amp; commerce objects, 10 of 40</div></td>
+          <td>2500 × 2500 px<br><span class="muted">6.25 MP</span></td>
+          <td>1:1</td><td>PNG<br><span class="muted">transparent background</span></td>
+          <td>sRGB / alpha</td><td>Royalty-free, commercial</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="license" id="license">
+      <article>
+        <span class="k">Usage</span>
+        <h3>Commercial use included</h3>
+        <p>Assets are cleared for advertising, web and app UI, packaging, social campaigns, print collateral, and client work — worldwide and without time limits.</p>
+      </article>
+      <article>
+        <span class="k">Production</span>
+        <h3>Original, AI-generated</h3>
+        <p>Every image is created by Dongdong Studio with generative tools and produced in-house: no stock composites, no third-party photography, no likenesses of real people.</p>
+      </article>
+      <article>
+        <span class="k">Delivery</span>
+        <h3>Production-ready files</h3>
+        <p>Backdrops ship as full-resolution JPEG with embedded sRGB profile; icons ship as transparent PNG, ready for layering on any background or packaging dieline.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© <span id="year">2026</span> Dongdong Studio — Digital assets for commercial design.</span>
+      <span>Licensing through the stock platforms where these collections are published.</span>
+    </div>
+  </footer>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image preview">
+  <div class="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="lb-bar">
+    <div class="info"><b id="lb-title"></b><span id="lb-spec"></span></div>
+    <div class="lb-nav">
+      <button class="lb-prev" id="lb-prev">‹ Prev</button>
+      <button class="lb-next" id="lb-next">Next ›</button>
+      <button class="lb-close" id="lb-close" aria-label="Close">×</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const SPECS = {
+  studio:   {label:"Studio Backdrops", res:"2752 × 1536 px · 16:9 · JPEG (sRGB)", cls:""},
+  biophilic:{label:"Biophilic Textures", res:"2752 × 1536 px · 16:9 · JPEG (sRGB)", cls:""},
+  clay:     {label:"3D Clay Icons", res:"2500 × 2500 px · 1:1 · transparent PNG", cls:"is-icon"}
+};
+
+const ITEMS = [
+  ["studio","studio-01.jpg","Travertine Plinth","Warm travertine podium, soft morning shadow"],
+  ["studio","studio-02.jpg","Marble Cylinder","White marble plinth in a pale grey studio"],
+  ["studio","studio-03.jpg","Oak Block","Oak cube on a sunlit beige wall"],
+  ["studio","studio-04.jpg","Terracotta Stage","Terracotta podium with eucalyptus shadow"],
+  ["studio","studio-05.jpg","Sage Cube","Sage green cube in a muted studio"],
+  ["studio","studio-06.jpg","Glass Column","Glass cylinder with cool cinematic light"],
+  ["studio","studio-07.jpg","Ceramic & Linen","Ivory ceramic plinth with linen drape"],
+  ["studio","studio-08.jpg","Charcoal Stone","Dark stone plinth on a charcoal backdrop"],
+  ["studio","studio-09.jpg","Sandstone Arch","Arched sandstone niche, golden light"],
+  ["studio","studio-10.jpg","Ivory Column","Tall ivory cylinder, clean white wall"],
+  ["studio","studio-11.jpg","Bronze Disc","Bronze disc on warm brown stone"],
+  ["studio","studio-12.jpg","Limestone Steps","Limestone steps, soft window light"],
+
+  ["biophilic","biophilic-01.jpg","Leaf Shadow Wall","Palm shadow across a plaster wall"],
+  ["biophilic","biophilic-02.jpg","Cherry Bokeh","Pink cherry blossom bokeh backdrop"],
+  ["biophilic","biophilic-03.jpg","Pastel Tulips","Tulip row along a cream banner"],
+  ["biophilic","biophilic-04.jpg","Linen Curtain","Sheer curtain, diffused afternoon light"],
+  ["biophilic","biophilic-05.jpg","Knit Branch","Knitted throw with branch shadows"],
+  ["biophilic","biophilic-06.jpg","Monstera Shadow","Monstera leaf shadows on plaster"],
+  ["biophilic","biophilic-07.jpg","Sage Olive","Olive branch shadow on sage wall"],
+  ["biophilic","biophilic-08.jpg","Eucalyptus Sun","Eucalyptus shadows in golden sun"],
+  ["biophilic","biophilic-09.jpg","Blush Blossom","Blossom branch on blush pink"],
+  ["biophilic","biophilic-10.jpg","Washi Paper","Washi paper wall with branch shadow"],
+  ["biophilic","biophilic-11.jpg","Spring Window","Window light on an ivory wall"],
+  ["biophilic","biophilic-12.jpg","Mint Sunlight","Soft sunlight on a mint wall"],
+
+  ["clay","clay-01.webp","Wallet & Coin","3D clay wallet with gold coin"],
+  ["clay","clay-02.webp","Card & Check","3D clay credit card with verified badge"],
+  ["clay","clay-03.webp","Gift Box","3D clay gift box with heart"],
+  ["clay","clay-04.webp","Growth Chart","3D clay bar chart with rising arrow"],
+  ["clay","clay-05.webp","Cash Stack","3D clay banknote stack with gold band"],
+  ["clay","clay-06.webp","Piggy Bank","3D clay piggy bank with coin"],
+  ["clay","clay-07.webp","City Building","3D clay storefront building"],
+  ["clay","clay-08.webp","Key","3D clay key with red ribbon"],
+  ["clay","clay-09.webp","Padlock","3D clay padlock with gold shackle"],
+  ["clay","clay-10.webp","Megaphone","3D clay megaphone"]
+];
+
+const grid = document.getElementById("grid");
+ITEMS.forEach(([cat,file,title,desc],i)=>{
+  const s = SPECS[cat];
+  const fig = document.createElement("figure");
+  fig.dataset.cat = cat;
+  fig.innerHTML = `
+    <button class="thumb ${s.cls}" data-i="${i}" aria-label="Enlarge ${title}">
+      <img src="assets/${file}" alt="${title} — ${desc}" loading="${i<6?"eager":"lazy"}" decoding="async" width="1000" height="${cat==="clay"?600:558}">
+      <span class="tag">${s.label}</span>
+    </button>
+    <figcaption><b>${title}</b><span class="px">${cat==="clay"?"2500 px":"2752 px"}</span></figcaption>`;
+  grid.appendChild(fig);
+});
+
+/* filters */
+const chips = [...document.querySelectorAll(".chip")];
+chips.forEach(c=>c.addEventListener("click",()=>{
+  chips.forEach(x=>x.setAttribute("aria-pressed", x===c ? "true":"false"));
+  const f = c.dataset.filter;
+  document.querySelectorAll("#grid figure").forEach(fig=>{
+    fig.style.display = (f==="all" || fig.dataset.cat===f) ? "" : "none";
+  });
+}));
+
+/* lightbox */
+const lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img"),
+      lbTitle = document.getElementById("lb-title"), lbSpec = document.getElementById("lb-spec");
+let cur = 0, visible = [];
+
+function syncVisible(){
+  visible = [...document.querySelectorAll("#grid figure")]
+    .filter(f=>f.style.display!=="none")
+    .map(f=>Number(f.querySelector(".thumb").dataset.i));
+}
+function openLB(i){
+  syncVisible();
+  cur = visible.indexOf(i) >= 0 ? visible.indexOf(i) : 0;
+  render();
+  lb.classList.add("open");
+  document.body.style.overflow="hidden";
+}
+function render(){
+  const i = visible[cur];
+  const [cat,file,title,desc] = ITEMS[i];
+  const s = SPECS[cat];
+  lb.classList.toggle("is-icon", cat==="clay");
+  lbImg.src = "assets/"+file;
+  lbImg.alt = title;
+  lbTitle.textContent = title;
+  lbSpec.textContent = `${s.label} · ${s.res} · ${desc}`;
+}
+function closeLB(){ lb.classList.remove("open"); document.body.style.overflow=""; }
+
+grid.addEventListener("click",e=>{
+  const b = e.target.closest(".thumb");
+  if(b) openLB(Number(b.dataset.i));
+});
+document.getElementById("lb-close").addEventListener("click",closeLB);
+lb.addEventListener("click",e=>{ if(e.target===lb) closeLB(); });
+document.getElementById("lb-prev").addEventListener("click",()=>{ cur=(cur-1+visible.length)%visible.length; render(); });
+document.getElementById("lb-next").addEventListener("click",()=>{ cur=(cur+1)%visible.length; render(); });
+document.addEventListener("keydown",e=>{
+  if(!lb.classList.contains("open")) return;
+  if(e.key==="Escape") closeLB();
+  if(e.key==="ArrowLeft"){ cur=(cur-1+visible.length)%visible.length; render(); }
+  if(e.key==="ArrowRight"){ cur=(cur+1)%visible.length; render(); }
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
